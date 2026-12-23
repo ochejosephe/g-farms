@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Big, fat and healthy 8-week broiler chickens and fresh brown eggs from G-Farms, Nigeria. Chat with us to order.">
+  <title>G-Farms | Healthy Chickens &amp; Fresh Eggs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #14532d;
+      --green-deep: #103f23;
+      --green-bright: #16a34a;
+      --green-soft: #eaf5ec;
+      --cream: #fffbeb;
+      --ink: #17231b;
+      --muted: #647067;
+      --orange: #f59e0b;
+      --white: #fff;
+      --line: #e8eee8;
+      --shadow: 0 16px 42px rgba(20, 53, 34, .10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 78px 0; }
+    .section-heading { max-width: 660px; margin: 0 auto 36px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--green-bright);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 20px; height: 2px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.15; }
+    h2 { margin-bottom: 12px; font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -.045em; }
+    .section-heading > p:last-child { margin-bottom: 0; color: var(--muted); }
+
+    /* Sticky navigation */
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(20, 83, 45, .08);
+      background: rgba(255, 255, 255, .96);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-family: "Manrope", sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: var(--green-soft); font-size: 1.25rem; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 34px); }
+    .nav-links a { color: #435047; font-size: .91rem; font-weight: 600; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--green-bright); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .header-phone { color: var(--green); font-size: .86rem; font-weight: 700; white-space: nowrap; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--green); cursor: pointer; font-size: 1.35rem; }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #2b210b;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(245, 158, 11, .26); background: #fbbf24; }
+    .button-green { background: var(--green-bright); color: var(--white); }
+    .button-green:hover { background: #15803d; box-shadow: 0 10px 24px rgba(22, 163, 74, .24); }
+    .button-outline { border: 1px solid rgba(255,255,255,.55); background: transparent; color: white; }
+    .button-outline:hover { background: rgba(255,255,255,.12); box-shadow: none; }
+    .button-small { min-height: 42px; padding: 9px 14px; border-radius: 10px; font-size: .87rem; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(690px, 78vh);
+      align-items: center;
+      overflow: hidden;
+      background: var(--green-deep);
+      color: white;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(90deg, rgba(10, 43, 23, .93) 0%, rgba(12, 49, 26, .80) 48%, rgba(12, 49, 26, .3) 100%), url("https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=2000&q=85");
+      background-position: center, center 54%;
+      background-size: cover;
+      content: "";
+    }
+    .hero-inner { position: relative; z-index: 1; padding-block: 80px; }
+    .hero-copy { max-width: 680px; }
+    .hero .eyebrow { color: #fbbf24; }
+    .hero h1 { max-width: 680px; margin: 0 0 18px; font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; letter-spacing: -.065em; }
+    .hero h1 span { color: #fbbf24; }
+    .hero-copy > p:not(.eyebrow) { max-width: 570px; margin-bottom: 28px; color: rgba(255,255,255,.84); font-size: clamp(1rem, 2vw, 1.16rem); }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 32px; color: rgba(255,255,255,.82); font-size: .9rem; font-weight: 600; }
+    .hero-note span { color: #fbbf24; }
+
+    /* Proof points */
+    .trust-bar { padding: 19px 0; background: var(--cream); }
+    .trust-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 9px; color: var(--green); font-size: .9rem; font-weight: 700; text-align: center; }
+    .trust-icon { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: white; }
+    .trust-item small { display: block; color: var(--muted); font-size: .72rem; font-weight: 500; }
+
+    /* Product cards */
+    .products-section { background: #fff; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+    .product-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: 0 8px 26px rgba(20, 53, 34, .07); transition: transform .25s ease, box-shadow .25s ease; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .product-image { position: relative; height: 208px; overflow: hidden; background: #edf2eb; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+    .product-card:hover .product-image img { transform: scale(1.055); }
+    .product-card-body { display: flex; min-height: 310px; flex-direction: column; padding: 22px; }
+    .product-card h3 { margin-bottom: 9px; font-size: 1.28rem; letter-spacing: -.03em; }
+    .product-card-body > p { margin-bottom: 15px; color: var(--muted); font-size: .92rem; }
+    .price { margin: 0 0 1px; color: #c17600; font-family: "Manrope", sans-serif; font-size: 1.65rem; font-weight: 800; }
+    .delivery-note { margin: 0 0 13px; color: var(--muted); font-size: .82rem; font-weight: 600; }
+    .fee-notice { margin: 3px 0 15px; color: #7a3e00; font-size: .83rem; line-height: 1.45; }
+    .product-select-label, .form-field label { display: block; margin-bottom: 6px; color: #34443a; font-size: .82rem; font-weight: 700; }
+    .product-select, .form-control { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #dce5dc; border-radius: 10px; outline: none; background: #fff; color: var(--ink); }
+    .product-select:focus, .form-control:focus { border-color: var(--green-bright); box-shadow: 0 0 0 3px rgba(22, 163, 74, .11); }
+    .product-card .button { width: 100%; margin-top: auto; }
+    .chicken-card-order[aria-disabled="true"] { background: #b6bdb8; color: #f8faf8; cursor: not-allowed; pointer-events: none; }
+    .egg-price { margin: 2px 0 12px; color: var(--green); font-family: "Manrope", sans-serif; font-size: 1.04rem; font-weight: 800; }
+    .egg-unit { margin-top: -6px; color: var(--muted); font-size: .82rem; }
+    .unavailable-card { background: #f5f5f5; }
+    .unavailable-card .product-card-body { opacity: .78; }
+    .unavailable-card:hover { transform: none; box-shadow: 0 8px 26px rgba(20, 53, 34, .07); }
+    .unavailable-card .product-image img { filter: none; }
+    .badge { position: absolute; top: 14px; left: 14px; z-index: 1; padding: 7px 11px; border-radius: 999px; background: #dc2626; color: white; font-size: .76rem; font-weight: 800; }
+    .unavailable-label { margin: 0 0 16px; color: #b42318; font-size: .9rem; font-weight: 800; }
+    .button:disabled { transform: none; box-shadow: none; background: #b6bdb8; color: #f8faf8; cursor: not-allowed; }
+
+    /* Image collage */
+    .eggs-section { background: var(--cream); }
+    .egg-collage {
+      display: grid;
+      height: 550px;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-template-rows: 1.1fr 1fr 1fr;
+      gap: 12px;
+    }
+    .collage-tile { position: relative; overflow: hidden; border-radius: 15px; background: #ddd4c4; box-shadow: 0 8px 20px rgba(48, 37, 17, .08); }
+    .collage-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .collage-tile:hover img { transform: scale(1.06); }
+    .collage-top { grid-column: 1 / -1; }
+    .collage-left-mid { grid-column: 1 / 3; grid-row: 2 / 4; }
+    .collage-right-mid { grid-column: 3 / 5; grid-row: 2; }
+    .collage-bottom-left { grid-column: 3; grid-row: 3; }
+    .collage-bottom-right { grid-column: 4; grid-row: 3; }
+    .collage-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      -webkit-text-stroke: 2px #151515;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 10px rgba(0,0,0,.7);
+    }
+
+    /* Ordering steps and order form */
+    .order-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+    .step-card { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .step-number { display: grid; width: 42px; height: 42px; margin-bottom: 16px; place-items: center; border-radius: 13px; background: var(--green-soft); color: var(--green); font-family: "Manrope", sans-serif; font-weight: 800; }
+    .step-card h3 { margin-bottom: 7px; font-size: 1.08rem; }
+    .step-card p { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
+    .how-section { background: white; }
+    .self-select-note { margin: 24px 0 0; padding: 15px 18px; border: 1px solid #f4d28a; border-radius: 12px; background: #fff8e4; color: #633d00; font-size: .91rem; text-align: center; }
+    .form-section { background: #f5f8f4; }
+    .order-form-wrap { display: grid; max-width: 940px; grid-template-columns: .8fr 1.2fr; margin: 0 auto; overflow: hidden; border-radius: 22px; background: white; box-shadow: var(--shadow); }
+    .form-aside { padding: 36px; background: var(--green); color: white; }
+    .form-aside .eyebrow { color: #fbbf24; }
+    .form-aside h2 { margin-bottom: 14px; font-size: 2rem; }
+    .form-aside > p { color: rgba(255,255,255,.78); font-size: .94rem; }
+    .form-aside ul { display: grid; gap: 13px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .form-aside li { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.9); font-size: .9rem; }
+    .form-panel { padding: 34px; }
+    .form-panel h3 { margin-bottom: 21px; font-size: 1.3rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-field { min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    textarea.form-control { min-height: 88px; resize: vertical; }
+    .form-help { margin: 13px 0 16px; color: var(--muted); font-size: .78rem; }
+    .form-submit { width: 100%; }
+    .form-status { min-height: 22px; margin: 10px 0 0; color: #b42318; font-size: .84rem; }
+
+    /* Footer and fixed WhatsApp shortcut */
+    .site-footer { padding: 34px 0 24px; background: #103f23; color: white; }
+    .footer-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; padding-bottom: 24px; }
+    .footer-brand { color: white; }
+    .footer-brand .brand-mark { background: rgba(255,255,255,.12); }
+    .footer-details { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; color: rgba(255,255,255,.83); font-size: .9rem; }
+    .footer-details a { color: white; font-weight: 700; }
+    .footer-bottom { padding-top: 18px; border-top: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.65); font-size: .8rem; text-align: center; }
+    .floating-chat {
+      position: fixed;
+      z-index: 30;
+      right: 20px;
+      bottom: 20px;
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: #20c565;
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+      color: white;
+      font-size: 1.6rem;
+      animation: pulse 2.2s infinite;
+    }
+    .floating-chat:focus-visible, .button:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(32,197,101,.38), 0 8px 24px rgba(0,0,0,.22); } 55% { box-shadow: 0 0 0 11px rgba(32,197,101,0), 0 8px 24px rgba(0,0,0,.22); } }
+    .fade-in { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-in.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .header-phone { display: none; }
+      .nav-links { gap: 16px; }
+      .product-grid { gap: 15px; }
+      .product-card-body { padding: 18px; }
+      .product-image { height: 180px; }
+      .order-form-wrap { grid-template-columns: .75fr 1.25fr; }
+      .form-aside, .form-panel { padding: 28px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 520px); }
+      .section { padding: 60px 0; }
+      .header-inner { min-height: 66px; }
+      .menu-toggle { display: grid; place-items: center; order: 3; }
+      .header-actions { margin-left: auto; }
+      .header-actions .button { min-height: 42px; padding: 9px 12px; font-size: .82rem; }
+      .nav-links {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        border-bottom: 1px solid var(--line);
+        background: white;
+        box-shadow: 0 14px 20px rgba(20,53,34,.08);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid #f0f3f0; }
+      .nav-links a:last-child { border-bottom: 0; }
+      .hero { min-height: 600px; min-height: min(680px, calc(100svh - 66px)); }
+      .hero::before { background-image: linear-gradient(90deg, rgba(10,43,23,.9), rgba(10,43,23,.58)), url("https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=1100&q=82"); background-position: center, 58% center; }
+      .hero-inner { padding-block: 58px; }
+      .hero h1 { font-size: clamp(2.55rem, 11vw, 3.7rem); }
+      .hero-buttons { align-items: stretch; flex-direction: column; max-width: 310px; }
+      .hero-note { align-items: flex-start; }
+      .trust-items { grid-template-columns: 1fr 1fr; gap: 17px 8px; }
+      .trust-item { justify-content: flex-start; text-align: left; }
+      .product-grid { grid-template-columns: 1fr; gap: 18px; }
+      .product-card { display: grid; grid-template-columns: .9fr 1.1fr; }
+      .product-image { height: 100%; min-height: 290px; }
+      .product-card-body { min-height: 0; padding: 20px 17px; }
+      .product-card h3 { font-size: 1.15rem; }
+      .product-card-body > p { font-size: .85rem; }
+      .price { font-size: 1.4rem; }
+      .product-card .button { margin-top: 14px; }
+      .egg-collage { height: 480px; grid-template-rows: 1fr 1fr 1fr; gap: 8px; }
+      .collage-tile { border-radius: 11px; }
+      .order-steps { grid-template-columns: 1fr; gap: 12px; }
+      .step-card { display: grid; grid-template-columns: 48px 1fr; column-gap: 13px; padding: 18px; }
+      .step-number { grid-row: span 2; margin: 0; }
+      .step-card h3 { margin: 2px 0 5px; }
+      .step-card p { grid-column: 2; }
+      .order-form-wrap { grid-template-columns: 1fr; }
+      .form-aside { padding: 26px; }
+      .form-aside ul { grid-template-columns: 1fr 1fr; margin-top: 20px; }
+      .form-panel { padding: 26px 20px; }
+      .footer-main { align-items: flex-start; flex-direction: column; }
+      .floating-chat { right: 15px; bottom: 15px; width: 54px; height: 54px; }
+    }
+    @media (max-width: 420px) {
+      .brand { font-size: 1.1rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      .header-actions .button { padding-inline: 10px; font-size: .77rem; }
+      .product-card { grid-template-columns: 1fr; }
+      .product-image { height: 190px; min-height: 0; }
+      .product-card-body { padding: 19px; }
+      .product-card .button { margin-top: 13px; }
+      .egg-collage { height: 400px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: auto; }
+      .form-aside ul { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .fade-in { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="G-Farms home"><span class="brand-mark" aria-hidden="true">🐔</span><span>G-Farms</span></a>
+      <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#eggs">Eggs</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+2349040257971">+234 904 025 7971</a>
+        <a class="button button-green button-small whatsapp-link" data-message="Hello G-Farms, I would like to place an order." href="https://wa.me/2349040257971">Order on WhatsApp</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Good food starts at the farm</p>
+          <h1>Fresh, Healthy Chickens &amp; Eggs <span>Straight From G-Farms</span></h1>
+          <p>Big, fat &amp; healthy broilers, well-fed for 8 full weeks, plus freshly laid brown eggs for your home or business. Grown with care here in Nigeria.</p>
+          <div class="hero-buttons">
+            <a class="button whatsapp-link" data-message="Hello G-Farms, I would like to order fresh farm products." href="https://wa.me/2349040257971">Order on WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#products">View Products <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note"><span aria-hidden="true">✦</span> Limited stock — order now and get the freshest from our farm.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-bar" aria-label="Why choose G-Farms">
+      <div class="container trust-items">
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">✓</span><span>100% Healthy Birds</span></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">🥚</span><span>Fresh Eggs Daily</span></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">🐓</span><span>Alive or Dressed</span></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">🚚</span><span>Fast Delivery<small>Delivery fee separate</small></span></div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="eyebrow">From our farm to your table</p>
+          <h2>Fresh picks, raised with care</h2>
+          <p>Choose your farm-fresh favourites and chat with us to place an order.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card fade-in">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=82" alt="Healthy white broiler chickens together inside a poultry house" loading="lazy">
+            </div>
+            <div class="product-card-body">
+              <h3>8 Weeks Chicken</h3>
+              <p>Big, fat &amp; healthy — well-fed for 8 full weeks and ready for your table.</p>
+              <div class="price">₦20,000</div>
+              <p class="delivery-note">Minus delivery 📦</p>
+              <label class="product-select-label" for="card-chicken-type">Select chicken type</label>
+              <select class="product-select" id="card-chicken-type" required>
+                <option value="" selected disabled>Choose Alive or Dressed / Frozen</option>
+                <option value="Alive Chicken">Alive Chicken</option>
+                <option value="Dressed Chicken / Frozen Chicken">Dressed Chicken / Frozen Chicken</option>
+              </select>
+              <p class="fee-notice"><strong>Note: Selecting the chickens by themselves attracts extra fee.</strong></p>
+              <a class="button button-green whatsapp-link chicken-card-order" href="https://wa.me/2349040257971" aria-disabled="true" tabindex="-1">Choose a chicken type first</a>
+            </div>
+          </article>
+
+          <article class="product-card fade-in">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=900&q=82" alt="Fresh brown eggs neatly arranged in a cardboard egg tray" loading="lazy">
+            </div>
+            <div class="product-card-body">
+              <h3>Fresh Eggs</h3>
+              <p>Freshly laid, big brown eggs — a wholesome staple for every kitchen.</p>
+              <div class="egg-price">Price on request - Chat on WhatsApp</div>
+              <p class="egg-unit">Available by crate / tray for homes, restaurants, bakeries, and bulk buyers.</p>
+              <a class="button button-green whatsapp-link" data-message="Hello G-Farms, please share your current price for fresh eggs by crate / tray." href="https://wa.me/2349040257971">Ask About Fresh Eggs</a>
+            </div>
+          </article>
+
+          <article class="product-card unavailable-card fade-in">
+            <div class="product-image">
+              <span class="badge">Unavailable</span>
+              <!-- REPLACE THIS WITH THE BANGA RED PALM OIL PHOTO -->
+              <img src="https://image.pollinations.ai/prompt/Photorealistic%20close-up%20product%20photo%20of%20TWO%20big%20transparent%20ribbed%20plastic%20jerry%20cans%20of%20deep%20rich%20reddish-orange%20red%20palm%20oil%20standing%20side-by-side%20on%20a%20white%20surface%20against%20a%20plain%20light%20background%2C%20left%20keg%20bigger%20in%20front%2C%20right%20keg%20slightly%20smaller%20behind%20on%20the%20right%2C%20bright%20red%20screw%20caps%2C%20red%20plastic%20handles%2C%20oil%20darker%20at%20top%20and%20bright%20red-orange%20at%20bottom%20with%20orange%20sediment.%20Both%20kegs%20have%20matching%20wide%20yellow-orange-green%20gradient%20labels%2C%20large%20white%20oval%20with%20red%20and%20green%20border%2C%20palm%20fruit%20bunch%20and%20green%20leaves%2C%20the%20exact%20label%20text%20Banga%C2%AE%20Red%20Palm%20Oil%20Ingredients%3A%20Palm%20Fruits%2C%20small%20OKOM%20logo%2C%20two%20palm%20fruits%20one%20cut%20open%2C%20red%20heart%20with%20white%20text%20CHOLESTEROL%20FREE%20and%20heartbeat%20line%2C%20premium%20clear%20studio%20photography?width=1000&height=800&nologo=true" alt="Two big kegs of Banga Red Palm Oil, cholesterol free" loading="lazy" style="filter:none">
+            </div>
+            <div class="product-card-body">
+              <h3>Banga Red Palm Oil</h3>
+              <p>A farm favourite we look forward to bringing you.</p>
+              <p class="unavailable-label">Currently Unavailable - Coming Soon</p>
+              <button class="button" type="button" disabled aria-disabled="true">Currently Unavailable</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section eggs-section" id="eggs">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="eyebrow">Collected fresh</p>
+          <h2>Our Fresh Eggs</h2>
+          <p>Freshly laid, big brown eggs packed for homes, restaurants, bakeries, and bulk buyers.</p>
+        </div>
+        <div class="egg-collage fade-in" aria-label="A collage of fresh brown eggs and egg trays">
+          <div class="collage-tile collage-top">
+            <img src="https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=1500&q=82" alt="Top-down close-up of shiny light-brown eggs arranged in a cardboard crate" loading="lazy">
+            <span class="collage-label">Eggs</span>
+          </div>
+          <div class="collage-tile collage-left-mid">
+            <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=1100&q=82" alt="Stacks of cardboard egg crates filled with brown eggs in a storeroom" loading="lazy">
+          </div>
+          <div class="collage-tile collage-right-mid">
+            <img src="https://images.unsplash.com/photo-1598965675045-45c5e72c7d05?auto=format&fit=crop&w=1000&q=82" alt="Clean brown eggs in shades from light tan to dark brown in a grey crate" loading="lazy">
+          </div>
+          <div class="collage-tile collage-bottom-left">
+            <img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=800&q=82" alt="A close-up pile of smooth light brown eggs" loading="lazy">
+          </div>
+          <div class="collage-tile collage-bottom-right">
+            <img src="https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=800&q=82" alt="Layers of grey cardboard egg crates filled with light brown eggs" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="about">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="eyebrow">Simple, straight from the farm</p>
+          <h2>How to order</h2>
+          <p>Getting fresh farm goodness is just three easy steps away.</p>
+        </div>
+        <div class="order-steps">
+          <article class="step-card fade-in">
+            <span class="step-number">01</span>
+            <h3>Choose Alive or Dressed</h3>
+            <p>Select the chicken option that works best for you, or tell us how many egg trays you need.</p>
+          </article>
+          <article class="step-card fade-in">
+            <span class="step-number">02</span>
+            <h3>Chat on WhatsApp</h3>
+            <p>Send your order and preferred delivery details directly to our team.</p>
+          </article>
+          <article class="step-card fade-in">
+            <span class="step-number">03</span>
+            <h3>Pay &amp; Get Delivery</h3>
+            <p>We will confirm your order and delivery fee, then arrange delivery with you.</p>
+          </article>
+        </div>
+        <p class="self-select-note"><strong>Note: Selecting the chickens by themselves attracts extra fee.</strong></p>
+      </div>
+    </section>
+
+    <section class="section form-section" id="contact">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="eyebrow">Ready when you are</p>
+          <h2>Send us your order</h2>
+          <p>Fill in your details and we’ll open WhatsApp with your order ready to send.</p>
+        </div>
+        <div class="order-form-wrap fade-in">
+          <aside class="form-aside">
+            <p class="eyebrow">G-Farms · Nigeria</p>
+            <h2>Good food, raised right.</h2>
+            <p>Tell us what you need. We’ll confirm availability, delivery arrangements, and the next steps with you on WhatsApp.</p>
+            <ul>
+              <li><span aria-hidden="true">✓</span> Healthy 8-week broilers</li>
+              <li><span aria-hidden="true">✓</span> Fresh eggs by crate / tray</li>
+              <li><span aria-hidden="true">✓</span> Alive or dressed options</li>
+              <li><span aria-hidden="true">✓</span> Friendly, direct service</li>
+            </ul>
+          </aside>
+          <div class="form-panel">
+            <h3>Order details</h3>
+            <form id="order-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="customer-name">Name</label>
+                  <input class="form-control" id="customer-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="form-field">
+                  <label for="customer-phone">Phone</label>
+                  <input class="form-control" id="customer-phone" name="phone" type="tel" autocomplete="tel" required>
+                </div>
+                <div class="form-field full">
+                  <label for="order-product">Product</label>
+                  <select class="form-control" id="order-product" name="product" required>
+                    <option value="8 Weeks Chicken">8 Weeks Chicken — ₦20,000</option>
+                    <option value="Fresh Eggs">Fresh Eggs — Price on request</option>
+                  </select>
+                </div>
+                <div class="form-field full" id="chicken-type-field">
+                  <label for="order-chicken-type">Chicken Type</label>
+                  <select class="form-control" id="order-chicken-type" name="chickenType">
+                    <option value="" selected disabled>Choose Alive or Dressed / Frozen</option>
+                    <option value="Alive Chicken">Alive Chicken</option>
+                    <option value="Dressed Chicken / Frozen Chicken">Dressed Chicken / Frozen Chicken</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="order-quantity">Quantity</label>
+                  <input class="form-control" id="order-quantity" name="quantity" type="number" min="1" step="1" value="1" required>
+                </div>
+                <div class="form-field full">
+                  <label for="delivery-address">Delivery Address</label>
+                  <textarea class="form-control" id="delivery-address" name="address" autocomplete="street-address" required></textarea>
+                </div>
+              </div>
+              <p class="form-help">Chicken price excludes delivery. Delivery fee will be confirmed with you. Chicken self-selection attracts an extra fee.</p>
+              <button class="button button-green form-submit" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">🐔</span><span>G-Farms</span></a>
+        <div class="footer-details">
+          <span>Phone: <a href="tel:+2349040257971">+234 904 025 7971</a></span>
+          <a class="whatsapp-link" data-message="Hello G-Farms, I would like to place an order." href="https://wa.me/2349040257971">Chat with us on WhatsApp ↗</a>
+          <span>Nigeria</span>
+        </div>
+      </div>
+      <div class="footer-bottom">© <span id="current-year"></span> G-Farms. Fresh from our farm to your table.</div>
+    </div>
+  </footer>
+
+  <a class="floating-chat whatsapp-link" data-message="Hello G-Farms, I would like to place an order." href="https://wa.me/2349040257971" aria-label="Chat with G-Farms on WhatsApp">☏</a>
+
+  <script>
+    // Keep WhatsApp links prefilled while preserving the required direct number.
+    const whatsappNumber = "2349040257971";
+    function setWhatsAppLink(link, message) {
+      link.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+
+    const chickenGreeting = "Hey G-farms, I saw your website and I am interested in your chickens.";
+    document.querySelectorAll(".whatsapp-link").forEach(function (link) {
+      setWhatsAppLink(link, link.dataset.message || chickenGreeting);
+    });
+
+    const chickenTypeSelect = document.getElementById("card-chicken-type");
+    const chickenCardOrder = document.querySelector(".chicken-card-order");
+    function updateChickenCardLink() {
+      const hasChickenType = Boolean(chickenTypeSelect.value);
+      chickenCardOrder.setAttribute("aria-disabled", String(!hasChickenType));
+      chickenCardOrder.tabIndex = hasChickenType ? 0 : -1;
+      chickenCardOrder.textContent = hasChickenType ? "Order Chicken on WhatsApp" : "Choose a chicken type first";
+      if (!hasChickenType) return;
+      setWhatsAppLink(
+        chickenCardOrder,
+        chickenGreeting + "\n\nI would like to order 8 Weeks Chicken (₦20,000), " +
+          chickenTypeSelect.value +
+          ". Please confirm availability and delivery fee. I understand chicken self-selection attracts an extra fee."
+      );
+    }
+    chickenTypeSelect.addEventListener("change", updateChickenCardLink);
+    chickenCardOrder.addEventListener("click", function (event) {
+      if (!chickenTypeSelect.value) event.preventDefault();
+    });
+    updateChickenCardLink();
+
+    const menuButton = document.querySelector(".menu-toggle");
+    const siteNav = document.getElementById("site-nav");
+    menuButton.addEventListener("click", function () {
+      const isOpen = siteNav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+    siteNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        siteNav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    const productSelect = document.getElementById("order-product");
+    const chickenTypeField = document.getElementById("chicken-type-field");
+    const chickenTypeFormSelect = document.getElementById("order-chicken-type");
+    function syncChickenTypeField() {
+      const isChicken = productSelect.value === "8 Weeks Chicken";
+      chickenTypeField.hidden = !isChicken;
+      chickenTypeFormSelect.required = isChicken;
+    }
+    productSelect.addEventListener("change", syncChickenTypeField);
+    syncChickenTypeField();
+
+    document.getElementById("order-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const product = data.get("product");
+      const isChicken = product === "8 Weeks Chicken";
+      const message = [
+        isChicken ? chickenGreeting : "Hey G-farms, I saw your website and I am interested in your fresh eggs.",
+        "",
+        "Name: " + data.get("name"),
+        "Phone: " + data.get("phone"),
+        "Product: " + product,
+        isChicken ? "Chicken Type: " + data.get("chickenType") : "",
+        "Quantity: " + data.get("quantity") + (isChicken ? " chicken(s)" : " crate(s) / tray(s)"),
+        "Delivery Address: " + data.get("address"),
+        isChicken ? "Price: ₦20,000 per chicken (Minus delivery 📦)." : "Price: Price on request - Chat on WhatsApp.",
+        isChicken ? "Note: Selecting the chickens by themselves attracts extra fee." : ""
+      ].filter(Boolean).join("\n");
+      const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+      document.getElementById("form-status").textContent = "Your order is ready. WhatsApp is opening in a new tab.";
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    // Reveal sections as they enter the viewport; show content immediately when unsupported.
+    const revealItems = document.querySelectorAll(".fade-in");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(function (item) { revealObserver.observe(item); });
+    } else {
+      revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+    }
+  </script>
+</body>
+</html>
